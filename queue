@@ -1,0 +1,70 @@
+#include <iostream>
+using namespace std;
+
+const int n = 10;
+
+class queue
+{
+private:
+    int arr[n];
+    int front, rear, count;
+
+public:
+    queue()
+    {
+        front = rear = count = 0;
+    }
+    bool empty()
+    {
+        return count == 0;
+    }
+    bool full()
+    {
+        return count == n;
+    }
+    void enqueue(int v)
+    {
+        if(full())
+    {
+        return ;
+    }
+    arr[rear++]=v;
+    count++;
+    }
+    void dequeue()
+    {
+        if(empty())
+        {
+            return;
+        }
+        front++;
+        count--;
+        if(front>0&&count>0)
+        {
+            for(int i=0;i<count;i++){
+            arr[i]=arr[front+i];
+            }
+            front=0;
+        rear=count;
+        }
+        front=rear=0;
+    }
+    void dispaly()
+    {
+        if(empty())
+        {
+            return ;
+        }
+        for(int i=0;i<rear;i++)
+        {
+            cout<<arr[i]<<" ";
+        }
+        cout<<endl;
+    }
+};
+
+int main()
+{
+
+    return 0;
+}
